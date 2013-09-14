@@ -6,6 +6,7 @@ Test platforms:
 ducks_take_off-1280x720-intra.bin :  7.364508 fps
 
 **Top N functions with perf:**
+
     51.52%  lt-dec265  libde265.so.0.0.0                  [.] transform_dct                           
     11.95%  lt-dec265  libde265.so.0.0.0                  [.] residual_coding                         
      6.34%  lt-dec265  libde265.so.0.0.0                  [.] scale_coefficients                      
