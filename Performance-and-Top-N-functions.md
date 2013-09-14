@@ -1,5 +1,9 @@
+Test platforms: 
+* OS: Ubuntu 12.10
+* CPU: Intel Core I7 2630QM
+* Memory: 6G
 
-**# # ducks_take_off-1280x720-intra.bin :  7.364508 fps**
+ducks_take_off-1280x720-intra.bin :  7.364508 fps
 
 **Top N functions with perf:**
     51.52%  lt-dec265  libde265.so.0.0.0                  [.] transform_dct                           
