@@ -1,4 +1,6 @@
-Test platforms: 
+**Outdated**
+
+Test platforms:
 * OS: Ubuntu 12.10
 * CPU: Intel Core I7 2630QM
 * Memory: 6G
