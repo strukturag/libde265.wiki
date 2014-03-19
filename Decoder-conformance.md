@@ -9,6 +9,7 @@ correct decoding:
 * DELTAQP_[ABC]
 * DSLICE_[AC]
 * ENTP_C
+* EXT_A
 * HRD_A
 * ipcm_[ABCDE]
 * IPRED_[ABC]
@@ -48,6 +49,9 @@ incorrect decoding:
 * WPP_[ABCDEF]
 
 unsupported:
+* LTRPSPS_A
+* NUT_A
+* RPS_[CDE]
 * TSUNEQBD_A_MAIN10
 * WP_MAIN10_B
 * WPP_[ABCDEF]_MAIN10
