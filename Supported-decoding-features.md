@@ -1,4 +1,3 @@
-
 feature         | v0.5       | current
 ----------------|------------|--------
 P slices        | yes        | yes
@@ -24,8 +23,3 @@ chroma 4:2:2    | no         | no
 
 incomplete = may work for some streams
 
-# bitstream conformance
-
-correct decoding:
-incorrect decoding:
-unsupported:
