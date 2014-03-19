@@ -1,0 +1,53 @@
+decoding results for conformance bitstreams
+
+correct decoding:
+* AMP_[ABDEF]
+* AMVP_[ABC]
+* CAINIT_[ABCDEFGH]
+* CIP_[ABC]
+* DBLK_[ABCDEFG]
+* DELTAQP_[ABC]
+* DSLICE_[AC]
+* ENTP_C
+* HRD_A
+* ipcm_[ABCDE]
+* IPRED_[ABC]
+* LS_[AB]
+* MAXBINS_[ABC]
+* MERGE_[ABCDEFG]
+* MVCLIP_A
+* MVDL1ZERO_A
+* MVEDGE_A
+* OPFLAG_A
+* PICSIZE_[ABCD]
+* PMERGE_[ABCDE]
+* POC_A
+* PPS_A
+* PS_[AB]
+* RPLM_A
+* RPS_[ABF]
+* RQT_[ABCDEFG]
+* SAO_[ABCDEFG]
+* SDH_A
+* SLICES_A
+* SLIST_[ABCD]
+* SLPPLP_A
+* STRUCT_[AB]
+* TILES_[AB]
+* TMVP_A_MS_[23]
+* TSCL_[AB]
+* TSKIP_A
+* TUSIZE_A
+* VPSID_A
+* WP_[AB]
+
+incorrect decoding:
+* RPLM_B
+* DSLICE_B
+* RAP_[AB]
+* WPP_[ABCDEF]
+
+unsupported:
+* TSUNEQBD_A_MAIN10
+* WP_MAIN10_B
+* WPP_[ABCDEF]_MAIN10
