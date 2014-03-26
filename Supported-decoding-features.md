@@ -11,8 +11,8 @@ adaptive quant. | incomplete | yes
 multiple slices | no         | yes
 dependent slices| no         | yes
 scaling lists   | no         | yes
-long-term MC    | no         | no
-ref.pic.list modification | no | incomplete
+long-term MC    | no         | incomplete
+ref.pic.list modification | no | yes
 parallel WPP    | yes        | yes
 parallel tiles  | yes        | yes
 parallel frames | no         | no
