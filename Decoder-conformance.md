@@ -19,14 +19,16 @@ correct decoding:
 * MVCLIP_A
 * MVDL1ZERO_A
 * MVEDGE_A
+* NUT_A
 * OPFLAG_A
 * PICSIZE_[ABCD]
 * PMERGE_[ABCDE]
 * POC_A
 * PPS_A
 * PS_[AB]
-* RPLM_A
-* RPS_[ABF]
+* RAP_[AB]
+* RPLM_[AB]
+* RPS_[ABDEF]
 * RQT_[ABCDEFG]
 * SAO_[ABCDEFG]
 * SDH_A
@@ -43,15 +45,12 @@ correct decoding:
 * WP_[AB]
 
 incorrect decoding:
-* RPLM_B
 * DSLICE_B
-* RAP_[AB]
+* LTRPSPS_A
+* RPS_C
 * WPP_[ABCDEF]
 
 unsupported:
-* LTRPSPS_A
-* NUT_A
-* RPS_[CDE]
 * TSUNEQBD_A_MAIN10
 * WP_MAIN10_B
 * WPP_[ABCDEF]_MAIN10
