@@ -43,11 +43,11 @@ correct decoding:
 * TUSIZE_A
 * VPSID_A
 * WP_[AB]
+* WPP_[ABCDEF]
 
 incorrect decoding:
 * LTRPSPS_A
 * RPS_C
-* WPP_[ABCDEF]
 
 unsupported:
 * TSUNEQBD_A_MAIN10
