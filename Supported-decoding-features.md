@@ -15,7 +15,6 @@ long-term MC    | no         | incomplete | yes
 ref.pic.list modification | no | yes      | yes
 chroma 4:2:2    | no         | no         | no
 10 bit          | no         | no         | no
-----------------|------------|------------|-------
 parallel WPP    | yes        | yes        | yes
 parallel tiles  | yes        | yes        | yes
 parallel frames | no         | no         | yes
