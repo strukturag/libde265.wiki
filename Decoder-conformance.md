@@ -7,7 +7,7 @@ correct decoding:
 * CIP_[ABC]
 * DBLK_[ABCDEFG]
 * DELTAQP_[ABC]
-* DSLICE_[AC]
+* DSLICE_[ABC]
 * ENTP_C
 * EXT_A
 * HRD_A
@@ -45,7 +45,6 @@ correct decoding:
 * WP_[AB]
 
 incorrect decoding:
-* DSLICE_B
 * LTRPSPS_A
 * RPS_C
 * WPP_[ABCDEF]
