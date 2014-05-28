@@ -28,7 +28,7 @@ correct decoding:
 * PS_[AB]
 * RAP_[AB]
 * RPLM_[AB]
-* RPS_[ABDEF]
+* RPS_[ABCDEF]
 * RQT_[ABCDEFG]
 * SAO_[ABCDEFG]
 * SDH_A
@@ -47,7 +47,6 @@ correct decoding:
 
 incorrect decoding:
 * LTRPSPS_A
-* RPS_C
 
 unsupported:
 * TSUNEQBD_A_MAIN10
