@@ -14,6 +14,7 @@ correct decoding:
 * ipcm_[ABCDE]
 * IPRED_[ABC]
 * LS_[AB]
+* LTRPSPS_A
 * MAXBINS_[ABC]
 * MERGE_[ABCDEFG]
 * MVCLIP_A
@@ -46,7 +47,7 @@ correct decoding:
 * WPP_[ABCDEF]
 
 incorrect decoding:
-* LTRPSPS_A
+* none, all streams decode correctly
 
 unsupported:
 * TSUNEQBD_A_MAIN10
