@@ -21,7 +21,8 @@ parallel frames | no         | no         | no
 SSE acceleration| yes        | yes        | yes
 ARM acceleration| no         | no         | no
 frame-dropping API | no      | no         | incomplete(1)
-
+non-conformant speed hacks | no | no      | yes(2)
 incomplete = may work for some streams
 
 (1) - streams with multiple temporal sub-streams only
+(2) - deblocking and sao can be switched off to increase decoding speed
