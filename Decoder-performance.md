@@ -8,7 +8,7 @@
 
 ## Absolute frame-rates (v0.7)
 
-threads | Sp 1920x1080 tiles | ToS 7(WD) | ToS 7(T) | ToS 4K(T) | ToS 4K(W) | ToS 4K(TN) | ToS 4K(WN)
+threads | Spreed 1920x1080 tiles | ToS (DivX) 1720x720 WPP | ToS 1720x720 tiles | ToS 4096x1714 tiles | ToS 4096x1714 WPP | ToS (no DBLK,SAO) 4096x1714 | ToS (no DBLK,SAO) 4096x1714
 --------|----------|-----------|----------|-----------|-----------|------------|------------
 1 |83.14   |215.84 |150.07 |28.82  |25.35  |42.15  |40.93
 2 |154.76  |397.85 |280.38 |54.04  |47.37  |78.21  |74.64
