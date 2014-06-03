@@ -17,7 +17,7 @@ chroma 4:2:2    | no         | no         | no
 10 bit          | no         | no         | no
 parallel WPP    | yes        | yes        | yes
 parallel tiles  | yes        | yes        | yes
-parallel frames | no         | no         | yes
+parallel frames | no         | no         | no
 SSE acceleration| yes        | yes        | yes
 ARM acceleration| no         | no         | no
 frame-dropping API | no      | no         | incomplete(1)
