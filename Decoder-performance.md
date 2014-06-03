@@ -32,3 +32,6 @@ threads | Spreed HD(T) | ToS(D) 7(W) | ToS 7(T) | ToS 4K(T) | ToS 4K(W) | ToS 4K
 * ToS 4K(WN): Tears-of-steel, WPP, 4096x1714, no deblocking+SAO
 
 CPU: Intel(R) Core(TM) i7-4960X CPU @ 3.60GHz
+
+CPU was in 'ondemand' configuration. 'performance' configuration
+gives 10%-15% higher fps.
