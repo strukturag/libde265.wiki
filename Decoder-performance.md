@@ -30,3 +30,5 @@ threads | Spreed HD(T) | ToS(D) 7(W) | ToS 7(T) | ToS 4K(T) | ToS 4K(W) | ToS 4K
 * ToS 4K(W): Tears-of-steel, WPP, 4096x1714
 * ToS 4K(TN): Tears-of-steel, tiles, 4096x1714, no deblocking+SAO
 * ToS 4K(WN): Tears-of-steel, WPP, 4096x1714, no deblocking+SAO
+
+CPU: Intel(R) Core(TM) i7-4960X CPU @ 3.60GHz
