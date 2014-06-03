@@ -24,7 +24,7 @@ threads | Spreed HD(T) | ToS(D) 7(W) | ToS 7(T) | ToS 4K(T) | ToS 4K(W) | ToS 4K
 12 |327.19 |548.55 |587.60 |125.11 |102.06 |168.39 |138.44
 
 * Spreed HD(T): Spreed movie, tiles, 1920x1080
-* ToS(D) 7(W): Tears-of-steel, WPP, 1280x720 (Divx)
+* ToS(D) 7(W): Tears-of-steel (DivX encoder), WPP, 1280x720
 * ToS 7(T):  Tears-of-steel, tiles, 1720x720
 * ToS 4K(T): Tears-of-steel, tiles, 4096x1714
 * ToS 4K(W): Tears-of-steel, WPP, 4096x1714
