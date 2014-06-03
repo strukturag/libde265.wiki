@@ -1,4 +1,4 @@
-# Speedup (libde265, v0.7)
+## Speedup (libde265, v0.7)
 
 ![](https://github.com/strukturag/libde265/wiki/images/libde265-v0.7-speedup.png)
 
@@ -6,7 +6,7 @@
 * no LF: deblocking and SAO disabled
 
 
-# Absolute frame-rates (v0.7)
+## Absolute frame-rates (v0.7)
 
 threads | Sp 10(T) | ToS 7(WD) | ToS 7(T) | ToS 4K(T) | ToS 4K(W) | ToS 4K(TN) | ToS 4K(WN)
 -------------------------------------------------------------------------------------------
