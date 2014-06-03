@@ -8,7 +8,7 @@
 
 ## Absolute frame-rates (v0.7)
 
-threads | Spreed 1920x1080 tiles | ToS (DivX) 1720x720 WPP | ToS 1720x720 tiles | ToS 4096x1714 tiles | ToS 4096x1714 WPP | ToS (no DBLK,SAO) 4096x1714 | ToS (no DBLK,SAO) 4096x1714
+threads | Spreed HD(T) | ToS(D) 7(W) | ToS 7(T) | ToS 4K(T) | ToS 4K(W) | ToS 4K(TN) | ToS 4K(WN)
 --------|----------|-----------|----------|-----------|-----------|------------|------------
 1 |83.14   |215.84 |150.07 |28.82  |25.35  |42.15  |40.93
 2 |154.76  |397.85 |280.38 |54.04  |47.37  |78.21  |74.64
@@ -23,8 +23,8 @@ threads | Spreed 1920x1080 tiles | ToS (DivX) 1720x720 WPP | ToS 1720x720 tiles 
 11 |327.78 |551.15 |597.07 |124.60 |105.83 |169.28 |146.40
 12 |327.19 |548.55 |587.60 |125.11 |102.06 |168.39 |138.44
 
-* Sp 10(T): Spreed movie, tiles, 1920x1080
-* ToS 7(WD): Tears-of-steel, WPP, 1280x720 (Divx)
+* Spreed HD(T): Spreed movie, tiles, 1920x1080
+* ToS(D) 7(W): Tears-of-steel, WPP, 1280x720 (Divx)
 * ToS 7(T):  Tears-of-steel, tiles, 1720x720
 * ToS 4K(T): Tears-of-steel, tiles, 4096x1714
 * ToS 4K(W): Tears-of-steel, WPP, 4096x1714
