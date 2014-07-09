@@ -5,3 +5,5 @@ Welcome to the libde265 wiki!
 [Decoder conformance results](https://github.com/strukturag/libde265/wiki/Decoder-conformance)
 
 [Decoder performance](https://github.com/strukturag/libde265/wiki/Decoder-performance)
+
+[Developer notes](https://github.com/strukturag/libde265/wiki/Developer-notes)
