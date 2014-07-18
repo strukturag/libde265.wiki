@@ -1,4 +1,4 @@
-## Comparison of encoder compression efficiency
+### Comparison of encoder compression efficiency
 
 Default parameters have been used, HM13 uses random-access configuration. Date: 18/Jul/2014.
 
