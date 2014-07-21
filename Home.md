@@ -7,3 +7,5 @@ Welcome to the libde265 wiki!
 [Decoder performance](https://github.com/strukturag/libde265/wiki/Decoder-performance)
 
 [Developer notes](https://github.com/strukturag/libde265/wiki/Developer-notes)
+
+[Encoder comparison](https://github.com/strukturag/libde265/wiki/Encoder-comparison)
