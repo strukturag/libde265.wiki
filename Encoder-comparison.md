@@ -2,7 +2,7 @@
 
 ### Cactus 1920x1080, 50 fps
 
-Intra-frame distance: 248 frames, x265 without WPP, HM in random-access configuration, otherwise default parameters. Date: 20/Aug/2014.
+Intra-frame distance set to 248 frames, x265 without WPP, HM in random-access configuration, otherwise default parameters. Date: 20/Aug/2014.
 
 ![](https://github.com/strukturag/libde265/wiki/images/140820b-encperf-cactus-psnr.png)
 ![](https://github.com/strukturag/libde265/wiki/images/140820a-encperf-cactus-ssim.png)
