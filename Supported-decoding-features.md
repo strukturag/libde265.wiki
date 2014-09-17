@@ -1,4 +1,4 @@
-feature         | v0.5       | v0.6       | v0.7
+feature         | v0.5       | v0.6       | v0.7-v0.9
 ----------------|------------|------------|-------
 P slices        | yes        | yes        | yes
 B slices        | yes        | yes        | yes
