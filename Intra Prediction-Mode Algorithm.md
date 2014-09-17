@@ -1,5 +1,3 @@
-## Intra Prediction-Mode Algorithm
-
 Libde265 currently (17/Sep/2014) implements three algorithms for intra-prediction mode selection:
 * brute-force: test all 35 modes and compute exact bitrate. This should practically be the optimum possible.
 * min-residual: compute a simple distortion measure on the residual image and select the mode with minimum distortion. See below for supported distortion measures.
@@ -35,4 +33,4 @@ Considering SSIM quality, it can be observed that the HM quality is even below M
 #### Computation times
 ![](https://github.com/strukturag/libde265/wiki/images/140917-intraMode-algo/140917d-intraPred-time.png)
 
-Computation times (x265 is not included here, but is much faster because of its optimized routines). Brute-force is by far the most computational expensive and computation time increases with bitrate because the exact bitrate computation takes more time at higher rates. The Fast-Brute algorithm is about a factor 4 faster and computation time does not increase as much. Computation time of Min-Residual is almost constant, because there is no bitrate dependent computation, only the final encoding takes a bit more time.
+Computation times (x265 is not included here, but it is much faster because of its optimized routines). Brute-force is by far the most computational expensive and computation time increases with bitrate because the exact bitrate computation takes more time at higher rates. The Fast-Brute algorithm is about a factor 4 faster and computation time does not increase as much. Computation time of Min-Residual is almost constant, because there is no bitrate dependent computation, only the final encoding takes a bit more time.
