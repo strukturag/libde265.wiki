@@ -46,7 +46,7 @@ incomplete = may work for some streams
 -----------------|------------|------------|-------
  Main            | yes        | yes        |
  Main10          | no         | yes        |
- Still Picture   | yes        | yes        |
+ Main Still Picture   | yes        | yes        |
  Monochrome      | no         | yes        |
  Monochrome 12   | no         | yes        |
  Monochrome 16   | no         | no         |
