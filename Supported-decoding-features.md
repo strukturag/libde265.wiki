@@ -1,4 +1,4 @@
-feature         | v0.5       | v0.6       | v0.7-v0.9  | v1.0
+feature         | v0.5       | v0.6       | v0.7-v0.10 | v1.0
 ----------------|------------|------------|------------|------
 P slices        | yes        | yes        | yes        | yes
 B slices        | yes        | yes        | yes        | yes
@@ -42,7 +42,7 @@ incomplete = may work for some streams
 * (2) - deblocking and sao can be switched off to increase decoding speed
 
 
- profile         | v0.9       | v1.0       | 
+ profile         | v0.7       | v1.0       | 
 -----------------|------------|------------|-------
  Main            | yes        | yes        |
  Main10          | no         | yes        |
