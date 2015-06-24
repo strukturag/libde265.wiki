@@ -35,6 +35,7 @@ explicit RDPCM         | no  | no         | no         | yes
 Transform skip >4x4    | no  | no         | no         | yes
 Transform skip rotation| no  | no         | no         | yes
 Extended precision processing|no  | no         | no         | no
+High throughput CABAC  | no  | no         | no         | no
 
 incomplete = may work for some streams
 
