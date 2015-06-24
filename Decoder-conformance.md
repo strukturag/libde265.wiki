@@ -1,6 +1,6 @@
 decoding results for conformance bitstreams
 
-correct decoding:
+correct decoding (Main):
 * AMP_[ABDEF]
 * AMVP_[ABC]
 * CAINIT_[ABCDEFGH]
@@ -26,7 +26,7 @@ correct decoding:
 * PMERGE_[ABCDE]
 * POC_A
 * PPS_A
-* PS_[AB]
+* PS_[AB]  (PS_A_* appears to have an invalid PPS-RExt header)
 * RAP_[AB]
 * RPLM_[AB]
 * RPS_[ABCDEF]
@@ -46,10 +46,36 @@ correct decoding:
 * WP_[AB]
 * WPP_[ABCDEF]
 
-incorrect decoding:
-* none, all streams decode correctly
-
-unsupported:
+correct decoding (Main 10):
 * TSUNEQBD_A_MAIN10
 * WP_MAIN10_B
 * WPP_[ABCDEF]_MAIN10
+
+correct decoding (RExt):
+* GENERAL_8b_400_RExt_Sony_1
+* GENERAL_8b_420_RExt_Sony_1
+* GENERAL_8b_444_RExt_Sony_1
+* GENERAL_10b_420_RExt_Sony_1
+* GENERAL_10b_422_RExt_Sony_1
+* GENERAL_10b_444_RExt_Sony_1
+* GENERAL_12b_420_RExt_Sony_1
+* GENERAL_12b_422_RExt_Sony_1
+* GENERAL_12b_444_RExt_Sony_1
+* CCP_8bit_RExt_QCOM
+* CCP_10bit_RExt_QCOM
+* CCP_12bit_RExt_QCOM
+* TSCTX_8bit_RExt_SHARP_1
+* TSCTX_8bit_I_RExt_SHARP_1
+* TSCTX_10bit_I_RExt_SHARP_1
+* TSCTX_10bit_RExt_SHARP_1
+* TSCTX_12bit_I_RExt_SHARP_1
+* TSCTX_12bit_RExt_SHARP_1
+* ExplicitRdpcm_A_BBC_1
+* ExplicitRdpcm_B_BBC_2
+* Main_422_10_A_RExt_Sony_2
+* Main_422_10_B_RExt_Sony_2
+* PERSIST_RPARAM_A_RExt_Sony_2 (stream has an invalid Transform-Skip size, still decodes without error)
+* ADJUST_IPRED_ANGLE_A_RExt_Mitsubishi_1
+
+incorrect decoding:
+* none, all streams decode correctly
