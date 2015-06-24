@@ -74,8 +74,8 @@ correct decoding (RExt):
 * ExplicitRdpcm_B_BBC_2
 * Main_422_10_A_RExt_Sony_2
 * Main_422_10_B_RExt_Sony_2
-* PERSIST_RPARAM_A_RExt_Sony_2 (stream has an invalid Transform-Skip size, still decodes without error)
+* PERSIST_RPARAM_A_RExt_Sony_2 (stream has an invalid Transform-Skip size, but still decodes without error)
 * ADJUST_IPRED_ANGLE_A_RExt_Mitsubishi_1
 
 incorrect decoding:
-* none, all streams decode correctly
+* none, all streams that are expected to decode, work correctly
