@@ -26,7 +26,8 @@ correct decoding (Main):
 * PMERGE_[ABCDE]
 * POC_A
 * PPS_A
-* PS_[AB]  (PS_A_* appears to have an invalid PPS-RExt header)
+* PS_A  (PS_A appears to have an invalid PPS-RExt header)
+* PS_B
 * RAP_[AB]
 * RPLM_[AB]
 * RPS_[ABCDEF]
