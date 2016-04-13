@@ -11,6 +11,8 @@ When checking out the source repository, the source is organized into these subd
 
 The code inside 'libde265' is usually compiled into a link-library, while the other directories contain executable programs. We include build scripts based on autoconf and/or CMake.
 
+`libde265` is written in C++11, but provides a plain C interface for easy integration. All decoder functions are defined in the header `de265.h`. This file also is the reference documentation. The header `en265.h` includes the encoder API and is not needed for a decoder-only software.
+
 
 # Writing a simple video decoder
 
