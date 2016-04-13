@@ -84,7 +84,7 @@ This is an example for a decoding loop. For a more complete example, see `dec265
           break;
         }
 
-        // show available images                                                               
+        // show available images
 
         const de265_image* img = de265_get_next_picture(ctx);
         if (img) {
