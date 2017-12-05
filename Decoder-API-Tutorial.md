@@ -13,6 +13,9 @@ The code inside 'libde265' is usually compiled into a link-library, while the ot
 
 `libde265` is written in C++11, but provides a plain C interface for easy integration. All decoder functions are defined in the header `de265.h`. This file also is the reference documentation. The header `en265.h` includes the encoder API and is not needed for a decoder-only software.
 
+This documentation refers to the new API of libde265, which is currently developed in branch `frame-parallel`.
+The old API for branch `master` is very similar, though, and most of what is written here also applies.
+
 
 # Writing a simple video decoder
 
@@ -20,44 +23,51 @@ First, we need to create a decoder context instance using
 
     de265_decoder_context* de265_new_decoder(void)
 
-when using multi-threaded decoding, we should tell it the number of threads to use for decoding
+The decoder uses background threads to do the actual decoding. Before using the decoder, we have to
+start these background threads with
 
     de265_error de265_start_worker_threads(de265_decoder_context*, int number_of_threads)
 
-the decoder context must be freed again after use by
+Decoding without background threads is currently not supported. Hence, this function must be called.
+When the decoder is not needed any more, the decoder context must be freed again after use by
 
     de265_error de265_free_decoder(de265_decoder_context*)
 
 ## Decoding loop
 
-Decoding the video consists of pushing compressed video data into the decoder context, asking the decoder context to do some decoding work, and pulling decoded frames out of the decoder. There exist several functions for pushing data into the decoder. The most frequently used might be
+Decoding the video consists of asynchronously pushing compressed video data into the decoder context and pulling decoded frames out of the decoder. You can push in as much data as you want and pull out frames whenever you want. There exist several functions for pushing data into the decoder. The most frequently used might be
 
     de265_error de265_push_data(de265_decoder_context*, const void* data, int length,
                                 de265_PTS pts, void* user_data);
 
-This pushes `length` bytes of `data` into the decoder. The data will be copied into the decoder context. You can also provide a `pts` timestamp and `user_data` these are not actually used by the decoder, but returned again in the decoded image decoded from this data for your use. The data should be a h265 only elementary bitstream with startcode markers.
+This pushes `length` bytes of `data` into the decoder. The data will be copied into the decoder context. You can also provide a `pts` timestamp and `user_data`. These are not actually used by the decoder, but returned again in the decoded image decoded from this data for your use. The data provided to this function should be a h265 only elementary bitstream with startcode markers.
 At the end of the file, you should call
 
-    de265_error de265_flush_data(de265_decoder_context*);
+    de265_error de265_push_end_of_stream(de265_decoder_context*);
 
-to tell the decoder that there will not follow any more data.
+to tell the decoder that no more data will follow this call. It will then flush all its output queues.
 
 If your data consists of packetized data without startcodes, you can also push complete NAL units into the decoder context using
 
     de265_error de265_push_NAL(de265_decoder_context*, const void* data, int length,
                                de265_PTS pts, void* user_data);
 
-Regularly, e.g. after pushing new data into the decoder, you should call
+Whenever there is enough data available, the decoder will do some work and add decoded images to its output queue.
+To find out whether the decoder needs more data and whether there are images waiting in the output queue, you can call
 
-    de265_error de265_decode(de265_decoder_context*, int* more);
+    int de265_get_action(de265_decoder_context*, int blocking);
 
-to do some decoding work. The amount of video data decoded in each call is undefined. I.e., you cannot assume that each call to `de265_decode()` will decode exactly one frame. It may be less (no frame at all), or several frames might become available at once (e.g. because of the video frame reordering). The `more` parameter is a boolean output parameter that indicates whether there is more decoding work to do. If yes, you should call this function again.
+This will return a bit-set telling the current decoder state:
 
-This function might also return the errors
-* DE265_ERROR_IMAGE_BUFFER_FULL - all output image buffers are full, some images must be collected from the decoder context to continue decoding
-* DE265_ERROR_WAITING_FOR_INPUT_DATA - there is not enough input data available to continue decoding, you have to insert more data
+    #define de265_action_push_more_input     1
+    #define de265_action_get_image           2
+    #define de265_action_end_of_stream       4
 
-Regularly, you should collect decoded images from the decoder context using
+if `de265_action_push_more_input` is set, then the decoder is currently stalled because it requires more input data. If `de265_action_get_image` is set, you decoded images are waiting in the output queue. `de265_action_end_of_stream` indicates that the decoder has completely decoded its input and stopped. However, there may still be images waiting in the output queue.
+
+Usually, this function returns immediately, even if the returned bit-set is empty. However, you can also call this with the `blocking` parameter set to `1`, which makes the function block until there is at least one action required.
+
+Decoded images can be extracted from the decoder context using
 
     const struct de265_image* de265_get_next_picture(de265_decoder_context*);
 
@@ -73,19 +83,15 @@ You can keep hold of several images, if you like, but at some time, you must rel
 This is an example for a decoding loop. For a more complete example, see `dec265/dec265.cc`.
 
     for (;;) {
-      // ... load more video data into 'buf'
+      int action = de265_get_action(context, 1);
 
-      de265_error err = de265_push_data(context, buf, n, 0, NULL);
+      if (action & de265_action_push_more_data) {
+        // ... load more video data into 'buf'
 
-      int more=1;
-      while (more) {
-        more = 0;
+        de265_error err = de265_push_data(context, buf, n, 0, NULL);
+      }
 
-        err = de265_decode(context, &more);
-        if (err != DE265_OK) {
-          break;
-        }
-
+      if (action & de265_action_get_image) {
         // show available images
 
         const de265_image* img = de265_get_next_picture(ctx);
@@ -94,6 +100,10 @@ This is an example for a decoding loop. For a more complete example, see `dec265
 
           de265_release_picture(img);
         }
+      }
+
+      if (action & de265_action_end_of_stream) {
+        break;
       }
     }
 
@@ -121,27 +131,29 @@ Specifically, you have to fill in this data structure:
 
     struct de265_image_allocation
     {
-      int  (*get_buffer)(struct de265_image* img,
+      int  (*get_buffer)(struct de265_image_intern* img,
                          const struct de265_image_spec* spec,
-                         void* userdata);
-      void (*release_buffer)(struct de265_image* img,
-                             void* userdata);
+                         void* alloc_userdata);
+      void (*release_buffer)(struct de265_image_intern* img,
+                             void* alloc_userdata);
 
-      void* userdata;
+      void* alloc_userdata;
     };
 
-The `de265_image_spec` defines the properties of the image to be allocated (width, height, chroma format, alignment). The `userdata` variable is passed to each call of `get_buffer()` and `release_buffer()` but not used otherwise by the decoder.
+The `de265_image_spec` defines the properties of the image to be allocated (width, height, chroma format, alignment). The `alloc_userdata` variable is passed to each call of `get_buffer()` and `release_buffer()` but not used otherwise by the decoder.
 
-The `get_buffer()` allocation function also received a `de265_image` for which the image buffers should be set. Use `de265_set_image_plane()` to set the image buffers for all planes (Y,Cb,Cr):
+The `get_buffer()` allocation function also received a `de265_image_intern` for which the image buffers should be set. Call `de265_set_image_plane_intern()` for each of the planes (Y,Cb,Cr) to set the memory buffers:
 
-    void de265_set_image_plane(struct de265_image* img,
+    void de265_set_image_plane_intern(struct de265_image_intern* img,
 	                       int cIdx,
                                void* mem, int stride,
                                void *userdata);
 
-The element `userdata` is again optional, returned in the decoded respective image plane of `de265_image` and not used by the decoder itself.
+The element `userdata` is again optional, copied to the respective image plane of `de265_image_intern` and not used by the decoder itself. You can use it, for example, when releasing the image.
 
 Register your custom allocation function with
 
     void de265_set_image_allocation_functions(de265_decoder_context*,
                                               struct de265_image_allocation*);
+
+For a complete reference to the decoder API, check the file `de265.h`.
