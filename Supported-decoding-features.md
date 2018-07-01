@@ -43,33 +43,33 @@ incomplete = may work for some streams
 * (2) - deblocking and sao can be switched off to increase decoding speed
 
 
-profile         | v0.7       | v1.0       | 
------------------|------------|------------|-------
-Main            | yes        | yes        |
-Main10          | no         | yes        |
-Main Still Picture   | yes        | yes        |
-Monochrome      | no         | yes        |
-Monochrome 12   | no         | yes        |
-Monochrome 16   | no         | no         |
-Main 12         | no         | yes        |
-Main 4:2:2 10   | no         | yes        |
-Main 4:2:2 12   | no         | yes        |
-Main 4:4:4      | no         | yes        |
-Main 4:4:4 10   | no         | yes        |
-Main 4:4:4 12   | no         | yes        |
-Main Intra      | no         | yes        |
-Main 10 Intra   | no         | yes        |
-Main 12 Intra   | no         | yes        |
-Main 4:2:2 10 Intra | no         | yes        |
-Main 4:2:2 12 Intra | no         | yes        |
-Main 4:4:4 Intra    | no         | yes        |
-Main 4:4:4 10 Intra | no         | yes        |
-Main 4:4:4 12 Intra | no         | yes        |
-Main 4:4:4 16 Intra | no         | no         |
-Main 4:4:4 Still Picture    | no         | yes        |
-Main 4:4:4 16 Still Picture | no         | no         |
-High Throughput 4:4:4 16 Intra | no      | no         |
-Multiview Main                 | no      | no         |
-Scalable Main                  | no      | no         |
-Scalable Main 10               | no      | no         |
+profile         | v0.7       | v1.0 
+-----------------|------------|------------
+Main            | yes        | yes
+Main10          | no         | yes
+Main Still Picture   | yes        | yes
+Monochrome      | no         | yes
+Monochrome 12   | no         | yes
+Monochrome 16   | no         | no
+Main 12         | no         | yes
+Main 4:2:2 10   | no         | yes
+Main 4:2:2 12   | no         | yes
+Main 4:4:4      | no         | yes
+Main 4:4:4 10   | no         | yes
+Main 4:4:4 12   | no         | yes
+Main Intra      | no         | yes
+Main 10 Intra   | no         | yes
+Main 12 Intra   | no         | yes
+Main 4:2:2 10 Intra | no         | yes
+Main 4:2:2 12 Intra | no         | yes
+Main 4:4:4 Intra    | no         | yes
+Main 4:4:4 10 Intra | no         | yes
+Main 4:4:4 12 Intra | no         | yes
+Main 4:4:4 16 Intra | no         | no
+Main 4:4:4 Still Picture    | no         | yes
+Main 4:4:4 16 Still Picture | no         | no
+High Throughput 4:4:4 16 Intra | no      | no
+Multiview Main                 | no      | no
+Scalable Main                  | no      | no
+Scalable Main 10               | no      | no
 
