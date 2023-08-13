@@ -43,7 +43,7 @@ Decoding the video consists of asynchronously pushing compressed video data into
 This pushes `length` bytes of `data` into the decoder. The data will be copied into the decoder context. You can also provide a `pts` timestamp and `user_data`. These are not actually used by the decoder, but returned again in the decoded image decoded from this data for your use. The data provided to this function should be a h265 only elementary bitstream with startcode markers.
 At the end of the file, you should call
 
-    de265_error de265_push_end_of_stream(de265_decoder_context*);
+    de265_error de265_flush_data(de265_decoder_context*);
 
 to tell the decoder that no more data will follow this call. It will then flush all its output queues.
 
@@ -52,20 +52,20 @@ If your data consists of packetized data without startcodes, you can also push c
     de265_error de265_push_NAL(de265_decoder_context*, const void* data, int length,
                                de265_PTS pts, void* user_data);
 
-Whenever there is enough data available, the decoder will do some work and add decoded images to its output queue.
-To find out whether the decoder needs more data and whether there are images waiting in the output queue, you can call
+In order to decode the pushed data, call
 
-    int de265_get_action(de265_decoder_context*, int blocking);
+    de265_decode(de265_decoder_context*, int* more);
 
-This will return a bit-set telling the current decoder state:
+This does some decoding work, but you might have to call it several times to proceed further in the stream.
+It may stop either because the output picture buffer is full and you have to get these from the decoder before it will continue,
+or because there is not enough input data to proceed decoding.
 
-    #define de265_action_push_more_input     1
-    #define de265_action_get_image           2
-    #define de265_action_end_of_stream       4
+When `more` is true, the decoding is still in the middle of the stream, so you will have to call `de265_decode()` again.
+The returned error indicates whether you have to provide more input data (`DE265_ERROR_WAITING_FOR_INPUT_DATA`) or if the
+output buffer is full (`DE265_ERROR_IMAGE_BUFFER_FULL`). If there is no error (`DE265_OK`), simply call the function again
+to proceed.
 
-if `de265_action_push_more_input` is set, then the decoder is currently stalled because it requires more input data. If `de265_action_get_image` is set, you decoded images are waiting in the output queue. `de265_action_end_of_stream` indicates that the decoder has completely decoded its input and stopped. However, there may still be images waiting in the output queue.
-
-Usually, this function returns immediately, even if the returned bit-set is empty. However, you can also call this with the `blocking` parameter set to `1`, which makes the function block until there is at least one action required.
+When `more` is false, the end of the stream is reached, or an unrecoverable error has occurred.
 
 Decoded images can be extracted from the decoder context using
 
