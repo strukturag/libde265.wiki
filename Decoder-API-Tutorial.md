@@ -80,31 +80,34 @@ You can keep hold of several images, if you like, but at some time, you must rel
 
 ### Decoding loop example
 
-This is an example for a decoding loop. For a more complete example, see `dec265/dec265.cc`.
+This is an example for a decoding loop. For another example, see `dec265/dec265.cc`.
+Note that we are not checking for `DE265_ERROR_IMAGE_BUFFER_FULL` since we remove all
+images from the output buffer after each call to `de265_decode()`.
 
-    for (;;) {
-      int action = de265_get_action(context, 1);
+    int more = 1;
+    while (more) {
 
-      if (action & de265_action_push_more_data) {
+      de265_error err = de265_decode(context, &more);
+
+      if (err == DE265_ERROR_WAITING_FOR_INPUT_DATA) {
         // ... load more video data into 'buf'
 
         de265_error err = de265_push_data(context, buf, n, 0, NULL);
+        ...
       }
 
-      if (action & de265_action_get_image) {
+      const de265_image* img;
+
+      do {
         // show available images
 
-        const de265_image* img = de265_get_next_picture(ctx);
+        img = de265_get_next_picture(ctx);
         if (img) {
           // ... display image
 
           de265_release_picture(img);
         }
-      }
-
-      if (action & de265_action_end_of_stream) {
-        break;
-      }
+      } while (img);
     }
 
 ## Accessing image data
